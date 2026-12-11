@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export type GiftBoxTheme = "burgundy" | "evergreen" | "navy" | "ivory";
 export type GiftBoxShape = "square" | "rect" | "round";
 export type GiftContentType = "text" | "question" | "image" | "audio";
@@ -134,7 +136,7 @@ export const MAGICAL_GIFTS: GiftItem[] = [
     title: "الهدية النبيتي",
     message:
       "أحلى حاجة فيكي إنك بتخلّي أبسط لحظة تبقى مميزة، ومن غير ما تحاولي حتى… وجودك لوحده بيغيّر اليوم كله.",
-    image: "/images/gift-burgundy.webp",
+    image: asset("/images/gift-burgundy.webp"),
   },
   {
     id: 6,
@@ -169,7 +171,7 @@ export const MAGICAL_GIFTS: GiftItem[] = [
     title: "الهدية الخضراء",
     message:
       "حبيت القرية دي تفضل دافية وهادية زيك… كل نور صغير فيها بيقولك إنك أغلى حاجة عندي يا ريناد.",
-    image: "/images/gift-evergreen.webp",
+    image: asset("/images/gift-evergreen.webp"),
   },
   {
     id: 9,

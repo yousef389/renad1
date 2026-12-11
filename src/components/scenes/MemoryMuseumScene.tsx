@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -99,7 +100,7 @@ export function MemoryMuseumScene() {
       {/* Warm Gallery Backdrop */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <img
-          src="/images/gallery-background.webp"
+          src={asset("/images/gallery-background.webp")}
           alt=""
           aria-hidden="true"
           className="h-full w-full object-cover opacity-85"
@@ -112,7 +113,7 @@ export function MemoryMuseumScene() {
         <div className="relative overflow-hidden border border-[#d8b778]/40 bg-[#0a1322]">
           <div className="relative h-56 sm:h-72 w-full">
             <img
-              src="/images/memory-museum.webp"
+              src={asset("/images/memory-museum.webp")}
               alt="قاعة متحف الذكريات الخشبية بإطارات ذهبية"
               className="h-full w-full object-cover"
             />

@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import React, { useState } from "react";
 import {
   ArrowLeft,
@@ -74,8 +75,8 @@ export function SecretRoomScene() {
       {showIntroClip && (
         <div className="fixed inset-0 z-30 bg-[#070b12]">
           <CinematicVideo
-            src="/videos/secret-room-reveal.mp4"
-            poster="/images/secret-room.webp"
+            src={asset("/videos/secret-room-reveal.mp4")}
+            poster={asset("/images/secret-room.webp")}
             alt="دخول الغرفة السرية"
             loop={false}
             autoPlay
@@ -96,8 +97,8 @@ export function SecretRoomScene() {
       {drawerOpening && (
         <div className="fixed inset-0 z-40 bg-[#070b12]">
           <CinematicVideo
-            src="/videos/secret-drawer.mp4"
-            poster="/images/envelope.webp"
+            src={asset("/videos/secret-drawer.mp4")}
+            poster={asset("/images/envelope.webp")}
             alt="فتح الدرج السري وظهور الظرف"
             loop={false}
             autoPlay
@@ -163,7 +164,7 @@ export function SecretRoomScene() {
         <div className="relative mt-4 overflow-hidden border border-[#d8b778]/40 bg-[#0d0a08] shadow-[0_24px_65px_rgba(0,0,0,0.75)]">
           <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full">
             <img
-              src="/images/secret-room.webp"
+              src={asset("/images/secret-room.webp")}
               alt="الغرفة السرية بالمدفأة والدرج الخشبي والشجرة الصغيرة"
               className="h-full w-full object-cover"
             />
@@ -249,7 +250,7 @@ export function SecretRoomScene() {
           <div className="mt-6 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-5 items-center border border-[#f0d7a2]/70 bg-[#120e0b]/95 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
             <div className="overflow-hidden border border-[#d8b778]/55 bg-[#080605]">
               <img
-                src="/images/envelope.webp"
+                src={asset("/images/envelope.webp")}
                 alt="الظرف العاجي بختم شمع نبيتي"
                 className="aspect-[4/5] w-full object-cover"
               />

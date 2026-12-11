@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import React, { Suspense, useState } from "react";
 import { ArrowLeft, Compass, Film, Star, X } from "lucide-react";
 import { VILLAGE_HOTSPOTS, type VillageHotspot } from "@/data/village";
@@ -38,7 +39,7 @@ export function ChristmasVillageScene() {
   const fallback2D = (
     <div className="relative h-full w-full overflow-hidden bg-[#071223]">
       <img
-        src="/images/village-overview.webp"
+        src={asset("/images/village-overview.webp")}
         alt="قرية الكريسماس الشتوية"
         className="h-full w-full object-cover object-center"
       />

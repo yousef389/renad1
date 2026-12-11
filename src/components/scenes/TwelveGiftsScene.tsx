@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import React, { Suspense, useState } from "react";
 import {
   ArrowLeft,
@@ -66,7 +67,7 @@ export function TwelveGiftsScene() {
     <div className="mx-auto max-w-5xl px-4 pb-8 pt-4">
       <div className="mb-5 overflow-hidden border border-[#d8b778]/30 bg-[#081224]">
         <img
-          src="/images/twelve-gifts.webp"
+          src={asset("/images/twelve-gifts.webp")}
           alt="مجموعة الهدايا الاثنتي عشرة"
           className="h-44 sm:h-56 w-full object-cover opacity-90"
         />
@@ -271,11 +272,11 @@ export function TwelveGiftsScene() {
                   <CinematicVideo
                     src={
                       activeGift.unlocksSecretRoom
-                        ? "/videos/star-discovery.mp4"
-                        : "/videos/gift-opening.mp4"
+                        ? asset("/videos/star-discovery.mp4")
+                        : asset("/videos/gift-opening.mp4")
                     }
                     poster={
-                      activeGift.image ?? "/videos/posters/gift-opening.webp"
+                      activeGift.image ?? asset("/videos/posters/gift-opening.webp")
                     }
                     alt={activeGift.title}
                     loop

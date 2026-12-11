@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export interface TrackConfig {
   src: string;
   coverImage: string;
@@ -13,8 +15,8 @@ export interface TrackConfig {
  * The audio file is supplied by the user at public/audio/renad-song.mp3.
  */
 export const RENAD_TRACK: TrackConfig = {
-  src: "/audio/renad-song.mp3",
-  coverImage: "/audio/song-cover.webp",
+  src: asset("/audio/renad-song.mp3"),
+  coverImage: asset("/audio/song-cover.webp"),
   title: "الكلام ليك",
   artist: "عمرو دياب",
   dedication: "إهداء لريناد • 12.12.2026",

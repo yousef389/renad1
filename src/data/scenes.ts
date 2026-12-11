@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export type SceneId =
   | "snow-globe"
   | "village"
@@ -25,9 +27,9 @@ export const SCENES: SceneMeta[] = [
     arabicTitle: "كرة الثلج",
     englishTitle: "THE SNOW GLOBE",
     shortLabel: "البداية",
-    image: "/images/snow-globe.webp",
-    video: "/videos/enter-the-globe.mp4",
-    poster: "/videos/posters/enter-the-globe.webp",
+    image: asset("/images/snow-globe.webp"),
+    video: asset("/videos/enter-the-globe.mp4"),
+    poster: asset("/videos/posters/enter-the-globe.webp"),
   },
   {
     id: "village",
@@ -35,9 +37,9 @@ export const SCENES: SceneMeta[] = [
     arabicTitle: "القرية الشتوية",
     englishTitle: "THE CHRISTMAS VILLAGE",
     shortLabel: "القرية",
-    image: "/images/village-overview.webp",
-    video: "/videos/village-reveal.mp4",
-    poster: "/videos/posters/village-reveal.webp",
+    image: asset("/images/village-overview.webp"),
+    video: asset("/videos/village-reveal.mp4"),
+    poster: asset("/videos/posters/village-reveal.webp"),
   },
   {
     id: "gifts",
@@ -45,9 +47,9 @@ export const SCENES: SceneMeta[] = [
     arabicTitle: "١٢ هدية سحرية",
     englishTitle: "12 MAGICAL GIFTS",
     shortLabel: "الهدايا",
-    image: "/images/twelve-gifts.webp",
-    video: "/videos/gift-opening.mp4",
-    poster: "/videos/posters/gift-opening.webp",
+    image: asset("/images/twelve-gifts.webp"),
+    video: asset("/videos/gift-opening.mp4"),
+    poster: asset("/videos/posters/gift-opening.webp"),
   },
   {
     id: "museum",
@@ -55,7 +57,7 @@ export const SCENES: SceneMeta[] = [
     arabicTitle: "متحف الذكريات",
     englishTitle: "THE MEMORY MUSEUM",
     shortLabel: "المتحف",
-    image: "/images/memory-museum.webp",
+    image: asset("/images/memory-museum.webp"),
   },
   {
     id: "secret-room",
@@ -63,9 +65,9 @@ export const SCENES: SceneMeta[] = [
     arabicTitle: "الغرفة السرية",
     englishTitle: "THE SECRET ROOM",
     shortLabel: "الغرفة",
-    image: "/images/secret-room.webp",
-    video: "/videos/secret-room-reveal.mp4",
-    poster: "/videos/posters/secret-room-reveal.webp",
+    image: asset("/images/secret-room.webp"),
+    video: asset("/videos/secret-room-reveal.mp4"),
+    poster: asset("/videos/posters/secret-room-reveal.webp"),
   },
   {
     id: "letter",
@@ -73,9 +75,9 @@ export const SCENES: SceneMeta[] = [
     arabicTitle: "الرسالة السحرية",
     englishTitle: "THE MAGIC LETTER",
     shortLabel: "الرسالة",
-    image: "/images/envelope.webp",
-    video: "/videos/letter-opening.mp4",
-    poster: "/videos/posters/letter-opening.webp",
+    image: asset("/images/envelope.webp"),
+    video: asset("/videos/letter-opening.mp4"),
+    poster: asset("/videos/posters/letter-opening.webp"),
   },
   {
     id: "finale",
@@ -83,9 +85,9 @@ export const SCENES: SceneMeta[] = [
     arabicTitle: "الشفق القطبي",
     englishTitle: "THE NORTHERN LIGHTS",
     shortLabel: "النهاية",
-    image: "/images/northern-lights.webp",
-    video: "/videos/aurora-loop.mp4",
-    poster: "/videos/posters/aurora-loop.webp",
+    image: asset("/images/northern-lights.webp"),
+    video: asset("/videos/aurora-loop.mp4"),
+    poster: asset("/videos/posters/aurora-loop.webp"),
   },
 ];
 

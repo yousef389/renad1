@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import React, { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowLeft, FastForward, Sparkles } from "lucide-react";
 import { useExperience } from "@/state/experience-context";
@@ -72,7 +73,7 @@ export function SnowGlobeScene() {
   const fallback2D = (
     <div className="relative h-full w-full overflow-hidden bg-[#060f1e]">
       <img
-        src="/images/snow-globe.webp"
+        src={asset("/images/snow-globe.webp")}
         alt="كرة الثلج السحرية لعالم ريناد"
         className={`h-full w-full object-contain object-center transition-transform duration-[1800ms] ${
           entering ? "scale-125 opacity-60" : "scale-100"
@@ -109,8 +110,8 @@ export function SnowGlobeScene() {
       {showPortalVideo && (
         <div className="fixed inset-0 z-30 bg-[#060f1e] animate-fade-in">
           <CinematicVideo
-            src="/videos/enter-the-globe.mp4"
-            poster="/images/village-inside-globe-closeup.webp"
+            src={asset("/videos/enter-the-globe.mp4")}
+            poster={asset("/images/village-inside-globe-closeup.webp")}
             alt="الدخول إلى كرة الثلج"
             loop={false}
             autoPlay

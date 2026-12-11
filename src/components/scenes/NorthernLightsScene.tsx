@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import React, { Suspense, useState } from "react";
 import { Film, Mail, RotateCcw, Sparkles } from "lucide-react";
 import { useExperience } from "@/state/experience-context";
@@ -37,10 +38,10 @@ export function NorthernLightsScene() {
         <CinematicVideo
           src={
             celebrationClip === "finale"
-              ? "/videos/finale.mp4"
-              : "/videos/aurora-loop.mp4"
+              ? asset("/videos/finale.mp4")
+              : asset("/videos/aurora-loop.mp4")
           }
-          poster="/images/northern-lights.webp"
+          poster={asset("/images/northern-lights.webp")}
           alt="البحيرة المتجمدة والشفق القطبي"
           loop={celebrationClip === "aurora"}
           autoPlay

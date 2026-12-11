@@ -1,12 +1,13 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import React, { useEffect, useState } from "react";
 import { useExperience } from "@/state/experience-context";
 
 const FIRST_SCENE_PRELOAD = [
-  "/images/loading-screen.webp",
-  "/images/snow-globe.webp",
-  "/images/world-master-reference.webp",
+  asset("/images/loading-screen.webp"),
+  asset("/images/snow-globe.webp"),
+  asset("/images/world-master-reference.webp"),
 ];
 
 export function LoadingScreen() {
@@ -70,7 +71,7 @@ export function LoadingScreen() {
       aria-label="جاري تجهيز عالم ريناد"
     >
       <img
-        src="/images/loading-screen.webp"
+        src={asset("/images/loading-screen.webp")}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover opacity-80"

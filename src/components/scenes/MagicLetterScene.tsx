@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, BookOpen, FastForward, MailOpen } from "lucide-react";
 import { MAGIC_LETTER } from "@/data/letter";
@@ -85,7 +86,7 @@ export function MagicLetterScene() {
             className="group relative mt-6 w-full max-w-sm overflow-hidden border border-[#d8b778]/65 bg-[#120d0a] shadow-[0_28px_70px_rgba(0,0,0,0.8)] transition-transform hover:scale-[1.015] active:scale-[0.99]"
           >
             <img
-              src="/images/envelope.webp"
+              src={asset("/images/envelope.webp")}
               alt="ظرف عاجي بختم شمع نبيتي"
               className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -103,8 +104,8 @@ export function MagicLetterScene() {
       {stage === "opening" && (
         <div className="fixed inset-0 z-30 bg-[#090605]">
           <CinematicVideo
-            src="/videos/letter-opening.mp4"
-            poster="/images/blank-letter.webp"
+            src={asset("/videos/letter-opening.mp4")}
+            poster={asset("/images/blank-letter.webp")}
             alt="فتح الظرف وظهور ورقة الرسالة"
             loop={false}
             autoPlay
@@ -155,7 +156,7 @@ export function MagicLetterScene() {
           {/* Cotton Letter Sheet Container */}
           <article className="relative overflow-hidden border border-[#d8b778]/60 bg-[#f4ede0] shadow-[0_28px_80px_rgba(0,0,0,0.82)]">
             <img
-              src="/images/blank-letter.webp"
+              src={asset("/images/blank-letter.webp")}
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
