@@ -46,13 +46,11 @@ function MovingVillageTrain({ paused }: { paused: boolean }) {
 
   return (
     <group>
-      {/* Oval railway track */}
       <mesh position={[0, 0.22, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[2.95, 2.45, 1]}>
         <torusGeometry args={[1, 0.04, 8, 72]} />
         <meshStandardMaterial color="#4c382a" roughness={0.65} metalness={0.55} />
       </mesh>
 
-      {/* Deep evergreen steam locomotive */}
       <group ref={engineRef}>
         <mesh position={[0, 0.14, 0]}>
           <boxGeometry args={[0.26, 0.22, 0.44]} />
@@ -72,7 +70,6 @@ function MovingVillageTrain({ paused }: { paused: boolean }) {
         </mesh>
       </group>
 
-      {/* Wooden passenger carriages */}
       {[car1Ref, car2Ref].map((refObj, idx) => (
         <group key={idx} ref={refObj}>
           <mesh position={[0, 0.16, 0]}>
@@ -104,7 +101,7 @@ function ChimneySmoke({ paused }: { paused: boolean }) {
     if (!puffsRef.current || paused) return;
     const t = state.clock.elapsedTime;
     puffsRef.current.children.forEach((child, i) => {
-      const cycle = ((t * 0.4 + i * 0.25) % 1);
+      const cycle = (t * 0.4 + i * 0.25) % 1;
       child.position.y = cycle * 1.1;
       child.position.x = Math.sin(t + i) * 0.12 * cycle;
       child.scale.setScalar(0.55 + cycle * 0.9);
@@ -131,15 +128,29 @@ function VillageWorld({
   reducedMotion,
   tabVisible,
 }: ChristmasVillageCanvasProps) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const controlsRef = useRef<{ target: THREE.Vector3; update: () => void } | null>(
     null
   );
 
+  const aspect = size.width / Math.max(1, size.height);
+  const isPortrait = aspect < 0.85;
+
   useEffect(() => {
-    const destPos = selectedHotspot
-      ? selectedHotspot.cameraPos
-      : ([0, 4.3, 8.6] as [number, number, number]);
+    const overviewPos: [number, number, number] = isPortrait
+      ? [0, 5.4, Math.min(13.5, 9.4 / Math.max(0.5, aspect))]
+      : [0, 4.3, 8.6];
+
+    const destPos: [number, number, number] = selectedHotspot
+      ? isPortrait
+        ? [
+            selectedHotspot.cameraPos[0] * 1.18,
+            selectedHotspot.cameraPos[1] + 0.65,
+            selectedHotspot.cameraPos[2] * 1.18,
+          ]
+        : selectedHotspot.cameraPos
+      : overviewPos;
+
     const destTarget = selectedHotspot
       ? selectedHotspot.cameraTarget
       : ([0, 0.7, 0] as [number, number, number]);
@@ -157,7 +168,7 @@ function VillageWorld({
       x: destPos[0],
       y: destPos[1],
       z: destPos[2],
-      duration: 1.25,
+      duration: 1.2,
       ease: "power2.inOut",
     });
 
@@ -167,7 +178,7 @@ function VillageWorld({
         x: destTarget[0],
         y: destTarget[1],
         z: destTarget[2],
-        duration: 1.25,
+        duration: 1.2,
         ease: "power2.inOut",
         onUpdate: () => controlsRef.current?.update(),
       });
@@ -177,7 +188,7 @@ function VillageWorld({
       t1.kill();
       t2?.kill();
     };
-  }, [camera, reducedMotion, selectedHotspot]);
+  }, [aspect, camera, isPortrait, reducedMotion, selectedHotspot]);
 
   const firPositions: [number, number, number, number][] = [
     [-3.7, 0.2, -1.8, 1.15],
@@ -202,19 +213,17 @@ function VillageWorld({
   return (
     <>
       <color attach="background" args={["#071223"]} />
-      <fog attach="fog" args={["#071223", 10, 26]} />
+      <fog attach="fog" args={["#071223", 12, 28]} />
 
       <ambientLight intensity={0.44} color="#8db9de" />
       <directionalLight position={[6, 9, 6]} intensity={1.1} color="#dceeff" />
       <directionalLight position={[-6, 4, -5]} intensity={0.45} color="#76c5b8" />
 
-      {/* Midnight water plane around island */}
       <mesh position={[0, -0.35, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[24, 48]} />
         <meshStandardMaterial color="#0b1d33" roughness={0.22} metalness={0.62} />
       </mesh>
 
-      {/* Snow-covered village island */}
       <mesh position={[0, -0.1, 0]} scale={[1.15, 0.3, 0.96]}>
         <cylinderGeometry args={[4.4, 4.9, 1.5, 48]} />
         <meshStandardMaterial color="#3c4b5e" roughness={0.92} />
@@ -224,7 +233,6 @@ function VillageWorld({
         <meshStandardMaterial color="#ebf1f8" roughness={0.86} />
       </mesh>
 
-      {/* Giant central Christmas tree */}
       <group position={[0, 0.2, 0]}>
         <mesh position={[0, 0.25, 0]}>
           <cylinderGeometry args={[0.16, 0.22, 0.5, 12]} />
@@ -242,12 +250,10 @@ function VillageWorld({
           <coneGeometry args={[0.55, 0.92, 18]} />
           <meshStandardMaterial color="#1b533f" roughness={0.74} />
         </mesh>
-        {/* Star topper */}
         <mesh position={[0, 2.78, 0]}>
           <octahedronGeometry args={[0.16, 0]} />
           <meshBasicMaterial color="#f6e0ab" />
         </mesh>
-        {/* Ornaments */}
         {[
           [0.55, 0.85, 0.45],
           [-0.52, 0.92, 0.42],
@@ -272,7 +278,6 @@ function VillageWorld({
         <pointLight position={[0, 1.8, 0.8]} color="#ffd995" intensity={2.6} distance={6.5} />
       </group>
 
-      {/* Cozy timber cabin */}
       <group position={[2.45, 0.22, -0.6]} rotation={[0, -0.5, 0]}>
         <mesh position={[0, 0.52, 0]}>
           <boxGeometry args={[1.45, 1.0, 1.15]} />
@@ -282,7 +287,6 @@ function VillageWorld({
           <coneGeometry args={[1.22, 0.9, 4]} />
           <meshStandardMaterial color="#edf3fa" roughness={0.78} />
         </mesh>
-        {/* Warm amber glowing windows & door */}
         <mesh position={[-0.38, 0.52, 0.585]}>
           <planeGeometry args={[0.28, 0.32]} />
           <meshBasicMaterial color="#ffca72" />
@@ -295,7 +299,6 @@ function VillageWorld({
           <planeGeometry args={[0.28, 0.54]} />
           <meshStandardMaterial color="#3c2415" roughness={0.85} />
         </mesh>
-        {/* Stone chimney */}
         <mesh position={[0.42, 1.55, -0.15]}>
           <boxGeometry args={[0.25, 0.55, 0.25]} />
           <meshStandardMaterial color="#5d646f" roughness={0.92} />
@@ -304,7 +307,6 @@ function VillageWorld({
       </group>
       <ChimneySmoke paused={reducedMotion || !tabVisible} />
 
-      {/* Frozen pond */}
       <mesh position={[1.45, 0.24, 1.48]} rotation={[-Math.PI / 2, 0, 0.2]} scale={[1.25, 0.85, 1]}>
         <circleGeometry args={[0.92, 32]} />
         <meshStandardMaterial
@@ -316,10 +318,8 @@ function VillageWorld({
         />
       </mesh>
 
-      {/* Miniature moving train */}
       <MovingVillageTrain paused={reducedMotion || !tabVisible} />
 
-      {/* Snow-covered fir trees */}
       {firPositions.map(([x, y, z, s], i) => (
         <group key={i} position={[x, y, z]} scale={s}>
           <mesh position={[0, 0.16, 0]}>
@@ -337,7 +337,6 @@ function VillageWorld({
         </group>
       ))}
 
-      {/* Warm brass lanterns */}
       {lanternPositions.map(([lx, ly, lz], i) => (
         <group key={i} position={[lx, ly, lz]}>
           <mesh position={[0, 0.28, 0]}>
@@ -354,7 +353,6 @@ function VillageWorld({
         </group>
       ))}
 
-      {/* Distant mountains & subtle aurora ribbon */}
       {[
         [-8, 0.5, -10, 4.5, 3.6],
         [-2.5, 0.4, -12, 5.2, 3.0],
@@ -372,9 +370,8 @@ function VillageWorld({
         <meshBasicMaterial color="#4ca7a1" transparent opacity={0.14} />
       </mesh>
 
-      {/* Instanced snowfall */}
       <SnowParticles
-        count={lowQuality ? 95 : 220}
+        count={lowQuality ? 90 : 210}
         radius={7.5}
         height={6.5}
         yOffset={2.6}
@@ -383,7 +380,6 @@ function VillageWorld({
         paused={reducedMotion || !tabVisible}
       />
 
-      {/* Interactive 3D Touch/Mouse Hotspots */}
       {VILLAGE_HOTSPOTS.map((spot) => {
         const visited = discoveredIds.includes(spot.id);
         const isSelected = selectedHotspot?.id === spot.id;
@@ -392,13 +388,13 @@ function VillageWorld({
             key={spot.id}
             position={spot.position3D}
             center
-            distanceFactor={10}
+            distanceFactor={isPortrait ? 12 : 10}
             zIndexRange={[10, 0]}
           >
             <button
               type="button"
               onClick={() => onSelectHotspot(spot)}
-              className={`group flex items-center gap-1.5 whitespace-nowrap border px-2.5 py-1.5 text-xs font-bold shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-transform active:scale-95 ${
+              className={`group flex min-h-[36px] items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 text-[11px] sm:text-xs font-bold shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-transform active:scale-95 ${
                 isSelected
                   ? "border-[#f0d7a2] bg-[#6c182a] text-[#f4f1ea] scale-110"
                   : visited
@@ -421,7 +417,7 @@ function VillageWorld({
         ref={controlsRef as never}
         enablePan={false}
         minDistance={3.4}
-        maxDistance={11.5}
+        maxDistance={15}
         minPolarAngle={Math.PI / 5.5}
         maxPolarAngle={Math.PI / 2.25}
         rotateSpeed={0.6}
@@ -433,7 +429,7 @@ function VillageWorld({
 export function ChristmasVillageCanvas(props: ChristmasVillageCanvasProps) {
   return (
     <Canvas
-      dpr={props.lowQuality ? [1, 1.25] : [1, 1.8]}
+      dpr={props.lowQuality ? [1, 1.25] : [1, 1.75]}
       camera={{ position: [0, 4.3, 8.6], fov: 42 }}
       frameloop={props.tabVisible ? "always" : "never"}
       gl={{ antialias: !props.lowQuality, powerPreference: "high-performance" }}

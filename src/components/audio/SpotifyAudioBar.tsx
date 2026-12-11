@@ -6,14 +6,16 @@ import {
   BellOff,
   ChevronDown,
   ChevronUp,
+  Loader2,
   Pause,
   Play,
+  RefreshCw,
   RotateCcw,
   RotateCw,
+  SlidersHorizontal,
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { RENAD_TRACK } from "@/data/audio";
 import { useAudioController } from "./AudioProvider";
 import { useExperience } from "@/state/experience-context";
 
@@ -26,8 +28,11 @@ function formatClock(seconds: number): string {
 
 export function SpotifyAudioBar() {
   const {
-    isAvailable,
+    currentTrack,
+    loadState,
+    errorMessage,
     isPlaying,
+    isBuffering,
     isMuted,
     isDucked,
     volume,
@@ -38,10 +43,12 @@ export function SpotifyAudioBar() {
     setVolume,
     seek,
     skipBy,
+    retryLoad,
   } = useAudioController();
 
-  const { sfxEnabled, setSfxEnabled, currentScene } = useExperience();
+  const { sfxEnabled, setSfxEnabled } = useExperience();
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileExtrasOpen, setMobileExtrasOpen] = useState(false);
   const [draggingPct, setDraggingPct] = useState<number | null>(null);
   const progressTrackRef = useRef<HTMLDivElement | null>(null);
 
@@ -50,125 +57,10 @@ export function SpotifyAudioBar() {
     if (!el) return 0;
     const rect = el.getBoundingClientRect();
     if (rect.width <= 0) return 0;
-    // LTR seek progression even inside RTL Arabic page (matches Spotify convention)
     const raw = ((clientX - rect.left) / rect.width) * 100;
     return Math.min(100, Math.max(0, raw));
   }, []);
 
-  // Gracefully hide if the user's audio file is missing or cannot load
-  if (!isAvailable) {
-    return null;
-  }
-
-  const progressPct =
-    draggingPct !== null
-      ? draggingPct
-      : duration > 0
-        ? Math.min(100, Math.max(0, (currentTime / duration) * 100))
-        : 0;
-
-  const displayedSeconds =
-    draggingPct !== null && duration > 0
-      ? (draggingPct / 100) * duration
-      : currentTime;
-
-  const handleSeekPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    const pct = computePctFromClientX(e.clientX);
-    setDraggingPct(pct);
-    if (duration > 0) {
-      seek((pct / 100) * duration);
-    }
-  };
-
-  const handleSeekPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (draggingPct === null) return;
-    const pct = computePctFromClientX(e.clientX);
-    setDraggingPct(pct);
-  };
-
-  const handleSeekPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (draggingPct === null) return;
-    const pct = computePctFromClientX(e.clientX);
-    if (duration > 0) {
-      seek((pct / 100) * duration);
-    }
-    setDraggingPct(null);
-  };
-
-  return (
-    <AudioBarInner
-      collapsed={collapsed}
-      setCollapsed={setCollapsed}
-      isPlaying={isPlaying}
-      isMuted={isMuted}
-      isDucked={isDucked}
-      currentScene={currentScene}
-      volume={volume}
-      duration={duration}
-      progressPct={progressPct}
-      displayedSeconds={displayedSeconds}
-      sfxEnabled={sfxEnabled}
-      setSfxEnabled={setSfxEnabled}
-      togglePlay={togglePlay}
-      toggleMute={toggleMute}
-      setVolume={setVolume}
-      skipBy={skipBy}
-      seek={seek}
-      progressTrackRef={progressTrackRef}
-      handleSeekPointerDown={handleSeekPointerDown}
-      handleSeekPointerMove={handleSeekPointerMove}
-      handleSeekPointerUp={handleSeekPointerUp}
-    />
-  );
-}
-
-interface InnerProps {
-  collapsed: boolean;
-  setCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
-  isPlaying: boolean;
-  isMuted: boolean;
-  isDucked: boolean;
-  currentScene: string;
-  volume: number;
-  duration: number;
-  progressPct: number;
-  displayedSeconds: number;
-  sfxEnabled: boolean;
-  setSfxEnabled: (v: boolean) => void;
-  togglePlay: () => Promise<void>;
-  toggleMute: () => void;
-  setVolume: (v: number) => void;
-  skipBy: (d: number) => void;
-  seek: (s: number) => void;
-  progressTrackRef: React.RefObject<HTMLDivElement | null>;
-  handleSeekPointerDown: (e: React.PointerEvent<HTMLDivElement>) => void;
-  handleSeekPointerMove: (e: React.PointerEvent<HTMLDivElement>) => void;
-  handleSeekPointerUp: (e: React.PointerEvent<HTMLDivElement>) => void;
-}
-
-function AudioBarInner({
-  collapsed,
-  setCollapsed,
-  isPlaying,
-  isMuted,
-  isDucked,
-  volume,
-  duration,
-  progressPct,
-  displayedSeconds,
-  sfxEnabled,
-  setSfxEnabled,
-  togglePlay,
-  toggleMute,
-  setVolume,
-  skipBy,
-  seek,
-  progressTrackRef,
-  handleSeekPointerDown,
-  handleSeekPointerMove,
-  handleSeekPointerUp,
-}: InnerProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -189,38 +81,90 @@ function AudioBarInner({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [toggleMute]);
 
+  const progressPct =
+    draggingPct !== null
+      ? draggingPct
+      : duration > 0
+        ? Math.min(100, Math.max(0, (currentTime / duration) * 100))
+        : 0;
+
+  const displayedSeconds =
+    draggingPct !== null && duration > 0
+      ? (draggingPct / 100) * duration
+      : currentTime;
+
+  const handleSeekPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (duration <= 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const pct = computePctFromClientX(e.clientX);
+    setDraggingPct(pct);
+    seek((pct / 100) * duration);
+  };
+
+  const handleSeekPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (draggingPct === null) return;
+    setDraggingPct(computePctFromClientX(e.clientX));
+  };
+
+  const handleSeekPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (draggingPct === null) return;
+    const pct = computePctFromClientX(e.clientX);
+    if (duration > 0) {
+      seek((pct / 100) * duration);
+    }
+    setDraggingPct(null);
+  };
+
+  const handleMainAction = () => {
+    if (loadState === "error") {
+      void retryLoad();
+      return;
+    }
+    void togglePlay();
+  };
+
   if (collapsed) {
     return (
       <div
-        className="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 px-3 w-full max-w-xs"
+        className="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 px-3 w-full max-w-[300px]"
         role="region"
         aria-label="مشغل الأغنية المصغر"
       >
-        <div className="relative overflow-hidden border border-[#d8b778]/40 bg-[#081224]/95 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
-          <div className="flex items-center justify-between gap-2.5 px-3 py-2">
+        <div className="relative overflow-hidden border border-[#d8b778]/45 bg-[#081224]/95 shadow-[0_12px_36px_rgba(0,0,0,0.68)]">
+          <div className="flex items-center justify-between gap-2 px-3 py-1.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
-                src={RENAD_TRACK.coverImage}
-                alt={RENAD_TRACK.title}
+                src={currentTrack.coverImage}
+                alt={currentTrack.title}
                 className="h-9 w-9 shrink-0 object-cover border border-[#d8b778]/40"
               />
               <div className="min-w-0 text-right">
                 <p className="truncate text-xs font-bold text-[#f4f1ea]">
-                  {RENAD_TRACK.title}
+                  {currentTrack.title}
                 </p>
                 <p className="truncate text-[11px] text-[#d8b778]/85">
-                  {RENAD_TRACK.artist}
+                  {loadState === "error" ? "اضغطي لإعادة المحاولة" : currentTrack.artist}
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => void togglePlay()}
-                aria-label={isPlaying ? "إيقاف الأغنية" : "تشغيل الأغنية"}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#d8b778] text-[#07101f] transition-transform active:scale-95 hover:bg-[#f0d7a2]"
+                onClick={handleMainAction}
+                aria-label={
+                  loadState === "error"
+                    ? "إعادة تحميل الأغنية"
+                    : isPlaying
+                      ? "إيقاف الأغنية"
+                      : "تشغيل الأغنية"
+                }
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#d8b778] text-[#07101f] transition-transform active:scale-95 hover:bg-[#f0d7a2]"
               >
-                {isPlaying ? (
+                {loadState === "error" ? (
+                  <RefreshCw className="h-4 w-4" />
+                ) : isBuffering ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : isPlaying ? (
                   <Pause className="h-4 w-4 fill-current" />
                 ) : (
                   <Play className="h-4 w-4 fill-current translate-x-[1px]" />
@@ -230,7 +174,7 @@ function AudioBarInner({
                 type="button"
                 onClick={() => setCollapsed(false)}
                 aria-label="توسيع مشغل الأغنية"
-                className="flex h-9 w-9 items-center justify-center border border-[#d8b778]/25 text-[#f4f1ea]/80 hover:border-[#d8b778]/60 hover:text-[#f4f1ea]"
+                className="flex h-10 w-10 items-center justify-center border border-[#d8b778]/25 text-[#f4f1ea]/80 hover:border-[#d8b778]/60 hover:text-[#f4f1ea]"
               >
                 <ChevronUp className="h-4 w-4" />
               </button>
@@ -249,22 +193,84 @@ function AudioBarInner({
 
   return (
     <aside
-      className="fixed bottom-0 inset-x-0 z-50 border-t border-[#d8b778]/35 bg-[#071121]/95 shadow-[0_-12px_40px_rgba(0,0,0,0.6)]"
+      className="fixed bottom-0 inset-x-0 z-50 border-t border-[#d8b778]/35 bg-[#071121]/96 pb-safe shadow-[0_-12px_40px_rgba(0,0,0,0.65)]"
       role="region"
       aria-label="مشغل أغنية عالم ريناد"
     >
-      {/* Top hairline gold accent */}
       <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#d8b778]/60 to-transparent" />
 
-      <div className="mx-auto max-w-6xl px-3 py-2.5 sm:px-5 sm:py-3">
-        <div className="grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)_minmax(0,1fr)] md:items-center md:gap-4">
-          {/* Track info (Spotify left/right identity slot) */}
-          <div className="flex items-center justify-between gap-3 min-w-0">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden border border-[#d8b778]/45 bg-[#0d1b31]">
+      {/* Mobile optional volume & SFX tray */}
+      {mobileExtrasOpen && (
+        <div className="border-b border-[#d8b778]/20 bg-[#0a162b] px-3 py-2.5 md:hidden">
+          <div className="mx-auto flex max-w-md items-center justify-between gap-3" dir="ltr">
+            <button
+              type="button"
+              onClick={() => setSfxEnabled(!sfxEnabled)}
+              className={`flex h-10 items-center gap-1.5 border px-3 text-xs font-bold ${
+                sfxEnabled
+                  ? "border-[#d8b778]/50 text-[#f0d7a2]"
+                  : "border-[#f4f1ea]/20 text-[#f4f1ea]/55"
+              }`}
+            >
+              {sfxEnabled ? <Bell className="h-3.5 w-3.5" /> : <BellOff className="h-3.5 w-3.5" />}
+              <span>SFX</span>
+            </button>
+
+            <div className="flex flex-1 items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleMute}
+                aria-label={isMuted ? "إلغاء الكتم" : "كتم الصوت"}
+                className="flex h-10 w-10 shrink-0 items-center justify-center text-[#f4f1ea]/80"
+              >
+                {isMuted || volume === 0 ? (
+                  <VolumeX className="h-4 w-4 text-[#d8b778]" />
+                ) : (
+                  <Volume2 className="h-4 w-4" />
+                )}
+              </button>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.02}
+                value={isMuted ? 0 : volume}
+                onChange={(e) => setVolume(Number(e.target.value))}
+                aria-label="مستوى صوت الأغنية"
+                className="audio-range flex-1 cursor-pointer accent-[#d8b778]"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => skipBy(-10)}
+              aria-label="الرجوع ١٠ ثواني"
+              className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#d8b778]/25 text-[#f4f1ea]/80"
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => skipBy(10)}
+              aria-label="التقديم ١٠ ثواني"
+              className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#d8b778]/25 text-[#f4f1ea]/80"
+            >
+              <RotateCw className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="mx-auto max-w-6xl px-3 pt-2 pb-1 sm:px-5 sm:py-2.5">
+        {/* Compact Mobile Row + 3-column Desktop Grid */}
+        <div className="grid grid-cols-1 gap-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)_minmax(0,1fr)] md:items-center md:gap-4">
+          {/* Track identity + Mobile primary controls */}
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="relative h-10 w-10 sm:h-12 sm:w-12 shrink-0 overflow-hidden border border-[#d8b778]/45 bg-[#0d1b31]">
                 <img
-                  src={RENAD_TRACK.coverImage}
-                  alt={RENAD_TRACK.title}
+                  src={currentTrack.coverImage}
+                  alt={currentTrack.title}
                   className="h-full w-full object-cover"
                 />
                 {isPlaying && (
@@ -280,8 +286,8 @@ function AudioBarInner({
               </div>
               <div className="min-w-0 text-right">
                 <div className="flex items-center gap-2">
-                  <p className="truncate text-sm font-bold text-[#f4f1ea]">
-                    {RENAD_TRACK.title}
+                  <p className="truncate text-xs sm:text-sm font-bold text-[#f4f1ea]">
+                    {currentTrack.title}
                   </p>
                   {isDucked && isPlaying && (
                     <span className="hidden sm:inline-block border border-[#d8b778]/40 bg-[#6c182a]/70 px-1.5 py-0.5 text-[10px] text-[#f0d7a2]">
@@ -289,41 +295,65 @@ function AudioBarInner({
                     </span>
                   )}
                 </div>
-                <p className="truncate text-xs text-[#d8b778]/85">
-                  {RENAD_TRACK.artist} • {RENAD_TRACK.dedication}
+                <p className="truncate text-[11px] sm:text-xs text-[#d8b778]/85">
+                  {errorMessage ?? `${currentTrack.artist} • ${currentTrack.dedication}`}
                 </p>
               </div>
             </div>
 
-            {/* Mobile quick collapse & mute */}
+            {/* Compact Mobile Controls (single tight row -> leaves room for 3D scene!) */}
             <div className="flex items-center gap-1.5 md:hidden shrink-0">
               <button
                 type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? "إلغاء الكتم" : "كتم الأغنية"}
-                className="flex h-9 w-9 items-center justify-center border border-[#d8b778]/25 text-[#f4f1ea]/80 active:scale-95"
+                onClick={handleMainAction}
+                aria-label={
+                  loadState === "error"
+                    ? "إعادة تحميل الأغنية"
+                    : isPlaying
+                      ? "إيقاف مؤقت"
+                      : "تشغيل الأغنية"
+                }
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d8b778] text-[#07101f] shadow transition-transform active:scale-95"
               >
-                {isMuted || volume === 0 ? (
-                  <VolumeX className="h-4 w-4 text-[#d8b778]" />
+                {loadState === "error" ? (
+                  <RefreshCw className="h-4 w-4" />
+                ) : isBuffering ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : isPlaying ? (
+                  <Pause className="h-4 w-4 fill-current" />
                 ) : (
-                  <Volume2 className="h-4 w-4" />
+                  <Play className="h-4 w-4 fill-current translate-x-[1px]" />
                 )}
               </button>
+
+              <button
+                type="button"
+                onClick={() => setMobileExtrasOpen((v) => !v)}
+                aria-label="خيارات الصوت والتقديم"
+                className={`flex h-10 w-10 items-center justify-center border ${
+                  mobileExtrasOpen
+                    ? "border-[#f0d7a2] bg-[#6c182a] text-[#f4f1ea]"
+                    : "border-[#d8b778]/25 text-[#f4f1ea]/80"
+                }`}
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+              </button>
+
               <button
                 type="button"
                 onClick={() => setCollapsed(true)}
                 aria-label="تصغير مشغل الأغنية"
-                className="flex h-9 w-9 items-center justify-center border border-[#d8b778]/25 text-[#f4f1ea]/80 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center border border-[#d8b778]/25 text-[#f4f1ea]/80 active:scale-95"
               >
                 <ChevronDown className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {/* Center Spotify Transport + Interactive Seek Bar */}
-          <div className="flex flex-col gap-1.5">
+          {/* Center Transport + Interactive Seek Bar */}
+          <div className="flex flex-col gap-1">
             <div
-              className="flex items-center justify-center gap-3 sm:gap-4"
+              className="hidden md:flex items-center justify-center gap-4"
               dir="ltr"
             >
               <button
@@ -337,11 +367,21 @@ function AudioBarInner({
 
               <button
                 type="button"
-                onClick={() => void togglePlay()}
-                aria-label={isPlaying ? "إيقاف مؤقت" : "تشغيل الأغنية"}
-                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#d8b778] text-[#07101f] shadow-[0_0_20px_rgba(216,183,120,0.28)] transition-transform hover:scale-105 hover:bg-[#f0d7a2] active:scale-95"
+                onClick={handleMainAction}
+                aria-label={
+                  loadState === "error"
+                    ? "إعادة تحميل الأغنية"
+                    : isPlaying
+                      ? "إيقاف مؤقت"
+                      : "تشغيل الأغنية"
+                }
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d8b778] text-[#07101f] shadow-[0_0_20px_rgba(216,183,120,0.28)] transition-transform hover:scale-105 hover:bg-[#f0d7a2] active:scale-95"
               >
-                {isPlaying ? (
+                {loadState === "error" ? (
+                  <RefreshCw className="h-5 w-5" />
+                ) : isBuffering ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : isPlaying ? (
                   <Pause className="h-5 w-5 fill-current" />
                 ) : (
                   <Play className="h-5 w-5 fill-current translate-x-[1px]" />
@@ -359,8 +399,8 @@ function AudioBarInner({
             </div>
 
             {/* Interactive Spotify-style progress scrubber */}
-            <div className="flex items-center gap-2.5" dir="ltr">
-              <span className="w-9 text-right text-[11px] tabular-nums text-[#f4f1ea]/70">
+            <div className="flex items-center gap-2" dir="ltr">
+              <span className="w-8 text-right text-[11px] tabular-nums text-[#f4f1ea]/70">
                 {formatClock(displayedSeconds)}
               </span>
 
@@ -379,7 +419,7 @@ function AudioBarInner({
                   if (e.key === "ArrowRight") seek(displayedSeconds + 5);
                   if (e.key === "ArrowLeft") seek(displayedSeconds - 5);
                 }}
-                className="group relative flex h-5 flex-1 cursor-pointer items-center touch-none select-none"
+                className="group relative flex h-7 sm:h-6 flex-1 cursor-pointer items-center touch-none select-none"
               >
                 <div className="h-1.5 w-full overflow-hidden bg-[#1a2e4d]">
                   <div
@@ -394,7 +434,7 @@ function AudioBarInner({
                 />
               </div>
 
-              <span className="w-9 text-left text-[11px] tabular-nums text-[#f4f1ea]/70">
+              <span className="w-8 text-left text-[11px] tabular-nums text-[#f4f1ea]/70">
                 {formatClock(duration)}
               </span>
             </div>

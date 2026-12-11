@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import React, { useEffect, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { MAGICAL_GIFTS, type GiftBoxTheme, type GiftItem } from "@/data/gifts";
@@ -38,6 +38,7 @@ function GiftBox3D({
   isActive,
   onSelect,
   reducedMotion,
+  isPortrait,
 }: {
   gift: GiftItem;
   position: [number, number, number];
@@ -45,6 +46,7 @@ function GiftBox3D({
   isActive: boolean;
   onSelect: () => void;
   reducedMotion: boolean;
+  isPortrait: boolean;
 }) {
   const lidRef = useRef<THREE.Group | null>(null);
   const rootRef = useRef<THREE.Group | null>(null);
@@ -53,7 +55,7 @@ function GiftBox3D({
   const boxColor = BOX_COLORS[gift.theme];
   const ribbonColor = RIBBON_COLORS[gift.ribbon];
 
-  const width = gift.shape === "rect" ? 1.02 : 0.84;
+  const width = gift.shape === "rect" ? 1.0 : 0.84;
   const depth = gift.shape === "rect" ? 0.76 : 0.84;
   const height = 0.56;
 
@@ -105,10 +107,9 @@ function GiftBox3D({
         onSelect();
       }}
     >
-      {/* Box Body */}
       {gift.shape === "round" ? (
         <mesh position={[0, 0, 0]} castShadow receiveShadow>
-          <cylinderGeometry args={[0.45, 0.45, height, 28]} />
+          <cylinderGeometry args={[0.44, 0.44, height, 24]} />
           <meshStandardMaterial
             color={boxColor}
             roughness={gift.theme === "burgundy" ? 0.82 : 0.62}
@@ -126,7 +127,6 @@ function GiftBox3D({
         </mesh>
       )}
 
-      {/* Body vertical ribbons */}
       {gift.shape !== "round" && (
         <>
           <mesh position={[0, 0, 0]}>
@@ -140,7 +140,6 @@ function GiftBox3D({
         </>
       )}
 
-      {/* Inner warm glow revealed when opened */}
       {isOpened && (
         <mesh ref={glowRef} position={[0, 0.24, 0]}>
           <sphereGeometry args={[0.2, 12, 12]} />
@@ -148,11 +147,10 @@ function GiftBox3D({
         </mesh>
       )}
 
-      {/* Animated Lid */}
       <group ref={lidRef} position={[0, 0.3, 0]}>
         {gift.shape === "round" ? (
           <mesh castShadow>
-            <cylinderGeometry args={[0.48, 0.48, 0.14, 28]} />
+            <cylinderGeometry args={[0.47, 0.47, 0.14, 24]} />
             <meshStandardMaterial color={boxColor} roughness={0.65} />
           </mesh>
         ) : (
@@ -162,13 +160,12 @@ function GiftBox3D({
           </mesh>
         )}
 
-        {/* Lid Ribbon Cross & Bow */}
         <mesh position={[0, 0.075, 0]}>
-          <boxGeometry args={[0.13, 0.025, (gift.shape === "round" ? 0.94 : depth + 0.08)]} />
+          <boxGeometry args={[0.13, 0.025, gift.shape === "round" ? 0.92 : depth + 0.08]} />
           <meshStandardMaterial color={ribbonColor} roughness={0.28} metalness={0.5} />
         </mesh>
         <mesh position={[0, 0.075, 0]}>
-          <boxGeometry args={[(gift.shape === "round" ? 0.94 : width + 0.08), 0.025, 0.13]} />
+          <boxGeometry args={[gift.shape === "round" ? 0.92 : width + 0.08, 0.025, 0.13]} />
           <meshStandardMaterial color={ribbonColor} roughness={0.28} metalness={0.5} />
         </mesh>
         <mesh position={[-0.11, 0.14, 0]} rotation={[0, 0, 0.35]}>
@@ -187,15 +184,15 @@ function GiftBox3D({
         )}
       </group>
 
-      {/* Accessible crisp number medallion */}
-      <Html position={[0, -0.38, 0.42]} center distanceFactor={9.5}>
+      <Html position={[0, -0.38, 0.42]} center distanceFactor={isPortrait ? 11.5 : 9.5}>
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             onSelect();
           }}
-          className={`flex h-7 min-w-[28px] items-center justify-center border px-1.5 text-[11px] font-bold transition-transform active:scale-95 ${
+          aria-label={`فتح ${gift.label}`}
+          className={`flex h-8 min-w-[32px] items-center justify-center border px-2 text-xs font-bold transition-transform active:scale-95 ${
             gift.id === 12
               ? "border-[#f0d7a2] bg-[#6c182a] text-[#f4f1ea]"
               : isOpened
@@ -210,7 +207,7 @@ function GiftBox3D({
   );
 }
 
-export function TwelveGiftsCanvas({
+function GiftsRig({
   openedIds,
   activeGiftId,
   onSelectGift,
@@ -218,33 +215,41 @@ export function TwelveGiftsCanvas({
   reducedMotion,
   tabVisible,
 }: TwelveGiftsCanvasProps) {
+  const { camera, size } = useThree();
+  const aspect = size.width / Math.max(1, size.height);
+  const isPortrait = aspect < 0.92;
+  const cols = isPortrait ? 3 : 4;
+  const rows = isPortrait ? 4 : 3;
+
+  useEffect(() => {
+    if (isPortrait) {
+      camera.position.set(0, 6.2, Math.min(8.6, 5.4 / Math.max(0.55, aspect)));
+    } else {
+      camera.position.set(0, 4.9, 6.2);
+    }
+    camera.lookAt(0, 0, 0);
+  }, [aspect, camera, isPortrait]);
+
   return (
-    <Canvas
-      dpr={lowQuality ? [1, 1.25] : [1, 1.8]}
-      camera={{ position: [0, 4.9, 6.2], fov: 40 }}
-      frameloop={tabVisible ? "always" : "never"}
-      gl={{ antialias: !lowQuality, powerPreference: "high-performance" }}
-    >
+    <>
       <color attach="background" args={["#071222"]} />
-      <fog attach="fog" args={["#071222", 10, 22]} />
+      <fog attach="fog" args={["#071222", 12, 26]} />
 
       <ambientLight intensity={0.55} color="#c2d9ee" />
       <directionalLight position={[5, 8, 6]} intensity={1.15} color="#fff1d8" />
       <directionalLight position={[-5, 4, -4]} intensity={0.5} color="#8ac6e3" />
       <pointLight position={[0, 3.2, 1.5]} color="#f0d7a2" intensity={1.2} distance={12} />
 
-      {/* Dark midnight display table */}
       <mesh position={[0, -0.35, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[22, 18]} />
+        <planeGeometry args={[24, 22]} />
         <meshStandardMaterial color="#0b172a" roughness={0.85} metalness={0.12} />
       </mesh>
 
-      {/* 4x3 Organized Gift Courtyard */}
       {MAGICAL_GIFTS.map((gift, index) => {
-        const col = index % 4;
-        const row = Math.floor(index / 4);
-        const x = (col - 1.5) * 1.52;
-        const z = (row - 1) * 1.48;
+        const col = index % cols;
+        const row = Math.floor(index / cols);
+        const x = (col - (cols - 1) / 2) * (isPortrait ? 1.38 : 1.52);
+        const z = (row - (rows - 1) / 2) * (isPortrait ? 1.44 : 1.48);
         return (
           <GiftBox3D
             key={gift.id}
@@ -254,6 +259,7 @@ export function TwelveGiftsCanvas({
             isActive={activeGiftId === gift.id}
             onSelect={() => onSelectGift(gift)}
             reducedMotion={reducedMotion}
+            isPortrait={isPortrait}
           />
         );
       })}
@@ -271,11 +277,24 @@ export function TwelveGiftsCanvas({
       <OrbitControls
         enablePan={false}
         minDistance={4.2}
-        maxDistance={9.5}
+        maxDistance={12}
         minPolarAngle={Math.PI / 6}
         maxPolarAngle={Math.PI / 2.4}
         rotateSpeed={0.55}
       />
+    </>
+  );
+}
+
+export function TwelveGiftsCanvas(props: TwelveGiftsCanvasProps) {
+  return (
+    <Canvas
+      dpr={props.lowQuality ? [1, 1.25] : [1, 1.75]}
+      camera={{ position: [0, 4.9, 6.2], fov: 40 }}
+      frameloop={props.tabVisible ? "always" : "never"}
+      gl={{ antialias: !props.lowQuality, powerPreference: "high-performance" }}
+    >
+      <GiftsRig {...props} />
     </Canvas>
   );
 }
