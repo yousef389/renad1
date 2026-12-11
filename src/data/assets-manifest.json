@@ -1,0 +1,397 @@
+{
+  "generated_for": "RENAD'S CHRISTMAS DREAM (12.12.2026)",
+  "images": [
+    {
+      "path": "/images/world-master-reference.webp",
+      "format": "webp",
+      "scene": "Global world reference / Village",
+      "valid": true,
+      "width": 1344,
+      "height": 756,
+      "duration_sec": null,
+      "size_kb": 209.0
+    },
+    {
+      "path": "/images/snow-globe.webp",
+      "format": "webp",
+      "scene": "Scene 1 — Snow Globe",
+      "valid": true,
+      "width": 864,
+      "height": 1152,
+      "duration_sec": null,
+      "size_kb": 124.5
+    },
+    {
+      "path": "/images/village-inside-globe-closeup.webp",
+      "format": "webp",
+      "scene": "Scene 1 — Globe transition",
+      "valid": true,
+      "width": 1344,
+      "height": 756,
+      "duration_sec": null,
+      "size_kb": 240.4
+    },
+    {
+      "path": "/images/village-overview.webp",
+      "format": "webp",
+      "scene": "Scene 2 — Christmas Village",
+      "valid": true,
+      "width": 1344,
+      "height": 756,
+      "duration_sec": null,
+      "size_kb": 235.6
+    },
+    {
+      "path": "/images/cabin.webp",
+      "format": "webp",
+      "scene": "Scene 2 — Cabin hotspot",
+      "valid": true,
+      "width": 864,
+      "height": 1152,
+      "duration_sec": null,
+      "size_kb": 193.9
+    },
+    {
+      "path": "/images/christmas-tree.webp",
+      "format": "webp",
+      "scene": "Scene 2 — Tree hotspot",
+      "valid": true,
+      "width": 864,
+      "height": 1152,
+      "duration_sec": null,
+      "size_kb": 138.6
+    },
+    {
+      "path": "/images/train.webp",
+      "format": "webp",
+      "scene": "Scene 2 — Train hotspot",
+      "valid": true,
+      "width": 1344,
+      "height": 756,
+      "duration_sec": null,
+      "size_kb": 85.2
+    },
+    {
+      "path": "/images/twelve-gifts.webp",
+      "format": "webp",
+      "scene": "Scene 3 — 12 Magical Gifts",
+      "valid": true,
+      "width": 1344,
+      "height": 756,
+      "duration_sec": null,
+      "size_kb": 119.6
+    },
+    {
+      "path": "/images/gift-burgundy.webp",
+      "format": "webp",
+      "scene": "Scene 3 — Burgundy Gift",
+      "valid": true,
+      "width": 1024,
+      "height": 1024,
+      "duration_sec": null,
+      "size_kb": 77.1
+    },
+    {
+      "path": "/images/gift-evergreen.webp",
+      "format": "webp",
+      "scene": "Scene 3 — Evergreen Gift",
+      "valid": true,
+      "width": 1024,
+      "height": 1024,
+      "duration_sec": null,
+      "size_kb": 85.2
+    },
+    {
+      "path": "/images/memory-museum.webp",
+      "format": "webp",
+      "scene": "Scene 4 — Memory Museum",
+      "valid": true,
+      "width": 1344,
+      "height": 756,
+      "duration_sec": null,
+      "size_kb": 178.6
+    },
+    {
+      "path": "/images/empty-frames.webp",
+      "format": "webp",
+      "scene": "Scene 4 — Empty Frames",
+      "valid": true,
+      "width": 1344,
+      "height": 756,
+      "duration_sec": null,
+      "size_kb": 24.6
+    },
+    {
+      "path": "/images/northern-lights.webp",
+      "format": "webp",
+      "scene": "Scene 7 — Northern Lights Finale",
+      "valid": true,
+      "width": 1344,
+      "height": 756,
+      "duration_sec": null,
+      "size_kb": 174.4
+    },
+    {
+      "path": "/images/star-icons.webp",
+      "source": "images/Gemini_Generated_Image_qoz2ioqoz2ioqoz2.jpeg",
+      "format": "webp",
+      "scene": "Scene 2/3 — Collectible Stars",
+      "valid": true,
+      "width": 1600,
+      "height": 900,
+      "duration_sec": null,
+      "size_kb": 56.0
+    },
+    {
+      "path": "/images/loading-screen.webp",
+      "source": "images/Gemini_Generated_Image_qoz2ioqoz2ioqoz2 (1).jpeg",
+      "format": "webp",
+      "scene": "Loading Screen",
+      "valid": true,
+      "width": 1600,
+      "height": 900,
+      "duration_sec": null,
+      "size_kb": 123.9
+    },
+    {
+      "path": "/images/decorative-assets.webp",
+      "source": "images/Gemini_Generated_Image_qoz2ioqoz2ioqoz2 (2).jpeg",
+      "format": "webp",
+      "scene": "Global — Decorative Props",
+      "valid": true,
+      "width": 1600,
+      "height": 900,
+      "duration_sec": null,
+      "size_kb": 112.2
+    },
+    {
+      "path": "/images/gallery-background.webp",
+      "source": "images/Gemini_Generated_Image_qoz2ioqoz2ioqoz2 (3).jpeg",
+      "format": "webp",
+      "scene": "Scene 4 — Gallery Background",
+      "valid": true,
+      "width": 1600,
+      "height": 900,
+      "duration_sec": null,
+      "size_kb": 16.7
+    },
+    {
+      "path": "/images/blank-letter.webp",
+      "source": "images/Gemini_Generated_Image_qoz2ioqoz2ioqoz2 (4).jpeg",
+      "format": "webp",
+      "scene": "Scene 6 — Blank Letter Paper",
+      "valid": true,
+      "width": 1600,
+      "height": 2000,
+      "duration_sec": null,
+      "size_kb": 437.9
+    },
+    {
+      "path": "/images/envelope.webp",
+      "source": "images/Gemini_Generated_Image_qoz2ioqoz2ioqoz2 (5).jpeg",
+      "format": "webp",
+      "scene": "Scene 5/6 — Magic Ivory Envelope",
+      "valid": true,
+      "width": 1600,
+      "height": 2000,
+      "duration_sec": null,
+      "size_kb": 346.1
+    },
+    {
+      "path": "/images/secret-room.webp",
+      "source": "images/Gemini_Generated_Image_qoz2ioqoz2ioqoz2 (6).jpeg",
+      "format": "webp",
+      "scene": "Scene 5 — Secret Room",
+      "valid": true,
+      "width": 1600,
+      "height": 900,
+      "duration_sec": null,
+      "size_kb": 312.2
+    }
+  ],
+  "videos": [
+    {
+      "path": "/videos/enter-the-globe.mp4",
+      "poster": "/videos/posters/enter-the-globe.webp",
+      "source": "video/Camera_transitioning_through_sno…_c000b29b.mp4",
+      "format": "mp4",
+      "scene": "Scene 1 — Enter the Globe",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 7.04,
+      "size_kb": 4501.3
+    },
+    {
+      "path": "/videos/village-reveal.mp4",
+      "poster": "/videos/posters/village-reveal.webp",
+      "source": "video/Revealing_snowy_Christmas_village_0728affe.mp4",
+      "format": "mp4",
+      "scene": "Scene 2 — Village Reveal",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 6.04,
+      "size_kb": 4414.4
+    },
+    {
+      "path": "/videos/train-movement.mp4",
+      "poster": "/videos/posters/train-movement.webp",
+      "source": "video/Christmas_train_moving_on_railway_ce890c78.mp4",
+      "format": "mp4",
+      "scene": "Scene 2 — Train Hotspot",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 5.03,
+      "size_kb": 2790.8
+    },
+    {
+      "path": "/videos/tree-orbit.mp4",
+      "poster": "/videos/posters/tree-orbit.webp",
+      "source": "video/Camera_orbits_around_Christmas_tree_c481d820.mp4",
+      "format": "mp4",
+      "scene": "Scene 2 — Tree Hotspot",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 6.04,
+      "size_kb": 4484.1
+    },
+    {
+      "path": "/videos/gift-opening.mp4",
+      "poster": "/videos/posters/gift-opening.webp",
+      "source": "video/Burgundy_gift_box_opening_392ab71e.mp4",
+      "format": "mp4",
+      "scene": "Scene 3 — Gift Opening",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 4.03,
+      "size_kb": 808.7
+    },
+    {
+      "path": "/videos/star-discovery.mp4",
+      "poster": "/videos/posters/star-discovery.webp",
+      "source": "video/Champagne_gold_star_pulsing_light_d6069702.mp4",
+      "format": "mp4",
+      "scene": "Scene 2/3 — Star Discovery",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 3.03,
+      "size_kb": 1958.6
+    },
+    {
+      "path": "/videos/secret-room-reveal.mp4",
+      "poster": "/videos/posters/secret-room-reveal.webp",
+      "source": "video/Revealing_decorated_Christmas_ro…_a6a3b916.mp4",
+      "format": "mp4",
+      "scene": "Scene 5 — Secret Room Reveal",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 6.04,
+      "size_kb": 2557.4
+    },
+    {
+      "path": "/videos/secret-drawer.mp4",
+      "poster": "/videos/posters/secret-drawer.webp",
+      "source": "video/Wooden_drawer_opens_revealing_en…_0efe1c57.mp4",
+      "format": "mp4",
+      "scene": "Scene 5 — Secret Drawer",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 4.03,
+      "size_kb": 890.2
+    },
+    {
+      "path": "/videos/letter-opening.mp4",
+      "poster": "/videos/posters/letter-opening.webp",
+      "source": "video/Ivory_envelope_and_letter_opening_e2a48c15.mp4",
+      "format": "mp4",
+      "scene": "Scene 6 — Letter Opening",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 6.04,
+      "size_kb": 1249.4
+    },
+    {
+      "path": "/videos/aurora-loop.mp4",
+      "poster": "/videos/posters/aurora-loop.webp",
+      "source": "video/Aurora_reflects_on_frozen_lake_d1806cf3.mp4",
+      "format": "mp4",
+      "scene": "Scene 7 — Aurora Loop",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 8.04,
+      "size_kb": 2500.0
+    },
+    {
+      "path": "/videos/finale.mp4",
+      "poster": "/videos/posters/finale.webp",
+      "source": "video/Aurora_landscape_over_frozen_lake_326bcd1b.mp4",
+      "format": "mp4",
+      "scene": "Scene 7 — Finale Celebration",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 5.03,
+      "size_kb": 1628.9
+    },
+    {
+      "path": "/videos/snowfall-loop.mp4",
+      "poster": "/videos/posters/snowfall-loop.webp",
+      "source": "video/Snow_falling_in_winter_forest_b7fcb80a.mp4",
+      "format": "mp4",
+      "scene": "Ambient — Snowfall Loop",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 8.04,
+      "size_kb": 6419.3
+    },
+    {
+      "path": "/videos/cabin-chimney.mp4",
+      "poster": "/videos/posters/cabin-chimney.webp",
+      "source": "video/Timber_cabin_with_chimney_smoke_05f992de.mp4",
+      "format": "mp4",
+      "scene": "Scene 2 — Cabin Chimney",
+      "valid": true,
+      "width": 1280,
+      "height": 720,
+      "duration_sec": 5.03,
+      "size_kb": 2317.5
+    }
+  ],
+  "audio": [
+    {
+      "path": "/audio/renad-song.mp3",
+      "source": "misek/الكلام ليك - دندنها.mp3",
+      "format": "mp3",
+      "scene": "Persistent Spotify-style bottom player across all 7 scenes",
+      "valid": true,
+      "width": 400,
+      "height": 400,
+      "duration_sec": 198.93,
+      "size_kb": 7856.2
+    }
+  ],
+  "missing_optional_assets": [
+    {
+      "path": "/videos/snow-globe-intro.mp4",
+      "scene": "Scene 1 — Snow Globe Intro (covered by real-time 3D Snow Globe + snow-globe.webp)"
+    },
+    {
+      "path": "/videos/museum-entry.mp4",
+      "scene": "Scene 4 — Museum Entry (covered by memory-museum.webp architectural gallery)"
+    },
+    {
+      "path": "/images/memories/*",
+      "scene": "Scene 4 — Real user-supplied couple photos (never faked; drop real photos into public/images/memories/ and register in src/data/memories.ts)"
+    }
+  ]
+}
